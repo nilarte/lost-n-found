@@ -1,0 +1,24 @@
+
+> my-app@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.3 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.2:3000
+- Environments: .env
+✓ Ready in 546ms
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+- Experiments (use with caution):
+  · serverActions
+
+ GET /login 200 in 1817ms (next.js: 1247ms, proxy.ts: 7ms, application-code: 563ms)
+ GET /login 200 in 95ms (next.js: 6ms, proxy.ts: 11ms, application-code: 78ms)
+ POST /api/auth/login 200 in 2.6s (next.js: 438ms, application-code: 2.2s)
+ GET / 200 in 209ms (next.js: 54ms, proxy.ts: 31ms, application-code: 123ms)
+ GET / 200 in 67ms (next.js: 6ms, proxy.ts: 8ms, application-code: 54ms)
+ GET /dashboard 200 in 259ms (next.js: 52ms, proxy.ts: 19ms, application-code: 188ms)
+ GET /dashboard 200 in 117ms (next.js: 16ms, proxy.ts: 20ms, application-code: 81ms)
+ POST /api/auth/logout 307 in 375ms (next.js: 309ms, application-code: 66ms)
+ GET /api/posts? 200 in 212ms (next.js: 57ms, application-code: 155ms)
+ POST /login 200 in 122ms (next.js: 10ms, proxy.ts: 18ms, application-code: 93ms)
+[?25h
