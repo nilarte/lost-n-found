@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lost & Found Community</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>Lost & Found Community</h1>
+    <p>A free, open-source community board for your company.</p>
+  </header>
+
+  <main class="container grid">
+    <section class="card">
+      <h2>Create a report</h2>
+      <form id="report-form">
+        <label>Type
+          <select id="type" required>
+            <option value="lost">Lost</option>
+            <option value="found">Found</option>
+          </select>
+        </label>
+        <label>Item name
+          <input id="itemName" required maxlength="80" placeholder="e.g., Black backpack" />
+        </label>
+        <label>Location
+          <input id="location" required maxlength="120" placeholder="e.g., 3rd floor break room" />
+        </label>
+        <label>Date
+          <input id="date" type="date" required />
+        </label>
+        <label>Contact
+          <input id="contact" required maxlength="120" placeholder="email, chat handle, or phone" />
+        </label>
+        <label>Description
+          <textarea id="description" rows="4" maxlength="500" placeholder="Color, brand, identifying details..."></textarea>
+        </label>
+        <button type="submit">Publish report</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Browse reports</h2>
+      <div class="toolbar">
+        <input id="search" placeholder="Search item, location, description..." />
+        <select id="filterType">
+          <option value="all">All</option>
+          <option value="lost">Lost</option>
+          <option value="found">Found</option>
+        </select>
+        <select id="filterStatus">
+          <option value="all">All statuses</option>
+          <option value="open">Open</option>
+          <option value="resolved">Resolved</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button id="exportBtn" type="button">Export JSON</button>
+        <label class="file-upload">Import JSON
+          <input id="importFile" type="file" accept="application/json" />
+        </label>
+        <button id="clearBtn" type="button" class="danger">Clear all</button>
+      </div>
+
+      <ul id="reportList" class="report-list"></ul>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <p>Built for internal company communities. MIT licensed.</p>
+  </footer>
+
+  <template id="reportTemplate">
+    <li class="report">
+      <div class="report-top">
+        <span class="badge"></span>
+        <span class="status"></span>
+      </div>
+      <h3 class="name"></h3>
+      <p class="meta"></p>
+      <p class="desc"></p>
+      <p class="contact"></p>
+      <div class="report-actions">
+        <button class="upvote">👍 <span>0</span></button>
+        <button class="toggle-status">Mark resolved</button>
+        <button class="delete danger">Delete</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
