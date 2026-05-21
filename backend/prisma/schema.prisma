@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  items  Item[]
+  claims Claim[]
+}
+
+model Item {
+  id          String     @id @default(cuid())
+  type        ItemType
+  title       String
+  description String
+  category    String
+  location    String
+  status      ItemStatus @default(OPEN)
+  userId      String
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  user   User        @relation(fields: [userId], references: [id])
+  images ItemImage[]
+  claims Claim[]
+}
+
+enum ItemType {
+  LOST
+  FOUND
+}
+
+enum ItemStatus {
+  OPEN
+  CLAIMED
+  RESOLVED
+}
+
+model ItemImage {
+  id        String   @id @default(cuid())
+  itemId    String
+  filename  String
+  createdAt DateTime @default(now())
+
+  item Item @relation(fields: [itemId], references: [id], onDelete: Cascade)
+}
+
+model Claim {
+  id         String      @id @default(cuid())
+  itemId     String
+  claimantId String
+  message    String
+  status     ClaimStatus @default(PENDING)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  item     Item @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  claimant User @relation(fields: [claimantId], references: [id])
+}
+
+enum ClaimStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
